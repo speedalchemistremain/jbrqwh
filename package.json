@@ -1,0 +1,79 @@
+{
+  "name": "hood-cli",
+  "version": "0.2.1",
+  "description": "hood-cli is the command-line toolkit for Robinhood Chain (chain 4663): instant reads with zero config, guarded swaps and transfers with a wallet. Prices, Stock Tokens, portfolios, launches, transaction decoding.",
+  "keywords": [
+    "robinhood",
+    "robinhood-chain",
+    "cli",
+    "stock-tokens",
+    "usdg",
+    "uniswap",
+    "chainlink",
+    "web3",
+    "viem",
+    "hood-cli",
+    "hoodchain",
+    "evm",
+    "uniswap-v3",
+    "command-line"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "nirholas (https://x.com/nichxbt)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/robinhood-chain-cli.git"
+  },
+  "homepage": "https://nirholas.github.io/robinhood-chain-cli/",
+  "bugs": {
+    "url": "https://github.com/nirholas/robinhood-chain-cli/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^22.20.0 || >=24.5.0"
+  },
+  "bin": {
+    "hood": "./dist/cli.js",
+    "hoodc": "./dist/cli.js"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "contracts/ERC20.sol",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run tests/unit",
+    "e2e": "node scripts/e2e.mjs",
+    "capture": "node scripts/capture-session.mjs",
+    "docs:commands": "node scripts/generate-docs.mjs",
+    "docs:build": "node scripts/build-docs.mjs",
+    "docs": "npm run capture && npm run docs:commands && npm run docs:build",
+    "compile-erc20": "node scripts/compile-erc20.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "hoodchain": "^0.1.1",
+    "viem": "^2.58.13",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "solc": "0.8.39",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "tmp@<0.2.7": "^0.2.7",
+    "ws@>=8.0.0 <8.23.0": "^8.23.1",
+    "ws@>=7.0.0 <7.5.14": "^7.5.14"
+  }
+}
